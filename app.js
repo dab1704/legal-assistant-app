@@ -1,6 +1,6 @@
-import { situations } from "./data.js";
-"use strict";
 
+"use strict";
+let situations = [];
 const situationList = document.getElementById("situation-list");
 const situationTitle = document.getElementById("situation-title");
 const stepsList = document.getElementById("steps-list");
@@ -74,4 +74,15 @@ const btnAll = document.getElementById("btn-all");
 btnAll.addEventListener("click", function () {
     renderSituations(situations);
 });
-renderSituations(situations);
+console.log("1: before fetch");
+fetch("situations.json")
+    .then(response => response.json())
+    .then(data => {
+        console.log("3: data arrived", data);
+        situations = data;
+        renderSituations(situations);
+    });
+//     fetch returns a Promise, and code after it keeps running without waiting.
+// .then() runs only when the result is ready.
+// The two .thens: one for the response, one for the parsed data.
+console.log("2: after fetch");
