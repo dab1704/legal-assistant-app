@@ -76,6 +76,8 @@ btnAll.addEventListener("click", function () {
     renderSituations(situations);
 });
 console.log("1: before fetch");
+const builderText = document.getElementById("builder");
+
 async function loadSituations() {
     statusText.textContent = "loading situations...";
     try {
@@ -91,25 +93,20 @@ async function loadSituations() {
     }
 }
 
+async function loadBuilder() {
+    builderText.textContent = "Built by Debangshu Banerjee";
+    try {
+        const response = await fetch("https://api.github.com/users/dab1704");
+        if (!response.ok) {
+            throw new Error("GitHub said " + response.status);
+        }
+        const user = await response.json();
+        const { login, public_repos } = user;
+        builderText.textContent = `Built by ${login}, who has ${public_repos} public repos.`;
+    } catch (error) {
+        console.log("builder failed:", error);
+    }
+}
+
 loadSituations();
-
-
-
-
-
-
-
-
-
-//THIS IS THE FETCH PART, WHICH IS ASYNCHRONOUS. IT WILL NOT BLOCK THE CODE BELOW IT.
-// fetch("situations.json")
-//     .then(response => response.json())
-//     .then(data => {
-//         console.log("3: data arrived", data);
-//         situations = data;
-//         renderSituations(situations);
-//     });
-//     fetch returns a Promise, and code after it keeps running without waiting.
-// .then() runs only when the result is ready.
-// The two .thens: one for the response, one for the parsed data.
-// console.log("2: after fetch");
+loadBuilder();
