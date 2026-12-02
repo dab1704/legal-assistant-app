@@ -32,8 +32,9 @@ function showSteps(s) {
     }
     showScreen(3);
 };
-function renderSituations() {
-    for (const s of situations) {
+function renderSituations(list) {
+    situationList.innerHTML = "";
+    for (const s of list) {
         const li = document.createElement("li");
         li.textContent = s.title;          // which property is the title?
         situationList.appendChild(li);  // what do you append?
@@ -68,4 +69,8 @@ btnEn.addEventListener("click", function () {
 btnBack.addEventListener("click", function () {
     showScreen(2);
 })
-renderSituations()
+const btnUrgent = document.getElementById("btn-urgent");
+btnUrgent.addEventListener("click", function () {
+    renderSituations(situations.filter(function (s) { return s.urgent; }));
+});
+renderSituations(situations);
