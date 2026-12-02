@@ -5,6 +5,7 @@ const situationList = document.getElementById("situation-list");
 const situationTitle = document.getElementById("situation-title");
 const stepsList = document.getElementById("steps-list");
 const btnBack = document.getElementById("btn-back");
+const statusText = document.getElementById("status");
 function showScreen(n) {
     screen1.hidden = true;
     screen2.hidden = true;
@@ -75,14 +76,40 @@ btnAll.addEventListener("click", function () {
     renderSituations(situations);
 });
 console.log("1: before fetch");
-fetch("situations.json")
-    .then(response => response.json())
-    .then(data => {
-        console.log("3: data arrived", data);
-        situations = data;
+async function loadSituations() {
+    statusText.textContent = "loading situations...";
+    try {
+        const response = await fetch("situations.json");
+        if (!response.ok) {
+            throw new Error("Server said " + response.status);
+        }
+        situations = await response.json();
+        statusText.textContent = "";
         renderSituations(situations);
-    });
+    } catch (error) {
+        statusText.textContent = "Could not load situations. Please try again.";
+    }
+}
+
+loadSituations();
+
+
+
+
+
+
+
+
+
+//THIS IS THE FETCH PART, WHICH IS ASYNCHRONOUS. IT WILL NOT BLOCK THE CODE BELOW IT.
+// fetch("situations.json")
+//     .then(response => response.json())
+//     .then(data => {
+//         console.log("3: data arrived", data);
+//         situations = data;
+//         renderSituations(situations);
+//     });
 //     fetch returns a Promise, and code after it keeps running without waiting.
 // .then() runs only when the result is ready.
 // The two .thens: one for the response, one for the parsed data.
-console.log("2: after fetch");
+// console.log("2: after fetch");
