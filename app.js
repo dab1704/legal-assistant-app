@@ -1,9 +1,6 @@
+import { situations } from "./data.js";
 "use strict";
-const situations = [
-    { title: "police stop", steps: ["stay calm", "ask for ID", "call a lawyer"], urgent: true },
-    { title: "false complaint", steps: ["collect proof", "note names"], urgent: false },
-    { title: "rent dispute", steps: ["keep receipts", "get it in writing", "contact a lawyer"], urgent: true },
-];
+
 const situationList = document.getElementById("situation-list");
 const situationTitle = document.getElementById("situation-title");
 const stepsList = document.getElementById("steps-list");
@@ -24,7 +21,7 @@ function showScreen(n) {
 };
 function showSteps(s) {
     situationTitle.textContent = s.title;
-    // stepsList.innerHTML = "";
+    stepsList.innerHTML = "";
     for (const step of s.steps) {
         const li = document.createElement("li");
         li.textContent = step;
@@ -72,5 +69,9 @@ btnBack.addEventListener("click", function () {
 const btnUrgent = document.getElementById("btn-urgent");
 btnUrgent.addEventListener("click", function () {
     renderSituations(situations.filter(function (s) { return s.urgent; }));
+});
+const btnAll = document.getElementById("btn-all");
+btnAll.addEventListener("click", function () {
+    renderSituations(situations);
 });
 renderSituations(situations);
